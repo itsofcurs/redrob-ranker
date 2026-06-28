@@ -76,7 +76,22 @@ def test_cooccurrence_parity_with_legacy_filter():
         "ctr is generally important in adtech", # No disambiguator -> False
         "dcn improves ctr with a deepfm approach.", # 'deepfm' + 'ctr'/'dcn' -> True
         "ann index alone is not enough.", # No disambiguator -> False
-        "We used a vector database for ann search." # 'vector database' + 'ann' -> True
+        "We used a vector database for ann search.", # 'vector database' + 'ann' -> True
+        
+        # EDGE CASE 1: Exactly 10 tokens away vs 11 tokens away
+        "mrr one two three four five six seven eight nine ten ranking model", # 10 tokens between? Let's check boundaries.
+        "mrr one two three four five six seven eight nine ranking model", # 9 tokens between.
+        "ranking model one two three four five six seven eight nine ten mrr", # 10 tokens before.
+        "ranking model one two three four five six seven eight nine ten eleven mrr", # 11 tokens before.
+        
+        # EDGE CASE 2: Punctuation attached
+        "Built a ranking model that improved (mrr) by 5%.", # Punctuation around ambiguous term
+        "mrr, when combined with a ranking model, is good.", # Punctuation attached
+        "We used a vector database... for ann search", # Punctuation attached to disambiguator
+        
+        # EDGE CASE 3: Ambiguous term appears twice, one near and one far
+        "mrr is hard. But we built a ranking model that improved mrr by 5%.", # Far mrr, then near mrr.
+        "We built a ranking model that improved mrr by 5%. Later, mrr dropped.", # Near mrr, then far mrr.
     ]
     
     for text in cases:
