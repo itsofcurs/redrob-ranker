@@ -23,12 +23,21 @@ patterns:
   consulting_terms:
     purpose: "Detect consulting/client-facing phrases"
     source_vocab: data/vocab/consulting_terms.txt
+  consulting_companies:
+    purpose: "Detect consulting firms"
+    source_vocab: data/vocab/consulting_companies.txt
   buzzword_terms:
     purpose: "Detect commonly stuffed AI buzzwords"
     source_vocab: data/vocab/buzzword_terms.txt
   wrong_domain_titles:
     purpose: "Identify wrong-domain specialist titles"
     source_vocab: data/vocab/wrong_domain_titles.txt
+  cv_terms:
+    purpose: "Detect computer vision focus"
+    source_vocab: data/vocab/cv_terms.txt
+  speech_terms:
+    purpose: "Detect speech processing focus"
+    source_vocab: data/vocab/speech_terms.txt
 
 ambiguous_terms_config:
   window_size: 10

@@ -1,0 +1,15 @@
+computer vision
+image processing
+object detection
+image segmentation
+resnet
+yolo
+opencv
+convolutional neural network
+cnn
+image moderation
+facial recognition
+video analytics
+point cloud
+lidar
+image retrieval

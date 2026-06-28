@@ -1,0 +1,24 @@
+{
+  "candidate_id": "CAND_0001056",
+  "profile": {
+    "current_title": "Computer Vision Engineer",
+    "years_of_experience": 5.1,
+    "summary": "I've been working on recommendation-style features but lighter on the deep-learning side... I'm strongest at the modeling and analysis side... I'm still building depth on the engineering and infra side of production ML. I'm looking to grow into a deeper AI/ML system-building role — closer to retrieval, LLMs, and modern ranking systems."
+  },
+  "career_history": [
+    {
+      "company": "Genpact AI",
+      "title": "Computer Vision Engineer",
+      "start_date": "2020-01-01",
+      "end_date": "2023-01-01",
+      "description": "Image moderation, ResNet fine-tuning for facial recognition."
+    },
+    {
+      "company": "Glance",
+      "title": "Senior Software Engineer (ML)",
+      "start_date": "2023-01-01",
+      "end_date": "2024-01-01",
+      "description": "Fraud-detection feature engineering, Flask API."
+    }
+  ]
+}

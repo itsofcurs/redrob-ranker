@@ -1,0 +1,11 @@
+speech recognition
+asr
+tts
+text-to-speech
+audio processing
+kaldi
+wav2vec
+speech-to-text
+acoustic modeling
+phoneme
+speaker diarization
