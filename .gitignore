@@ -1,0 +1,29 @@
+# Large data files — candidates.jsonl is ~487MB, never commit
+data/raw/*.jsonl
+
+# Cache directory
+data/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+*.ipynb_checkpoints
+.ipynb_checkpoints/
+
+# Pytest
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

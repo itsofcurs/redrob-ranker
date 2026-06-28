@@ -1,0 +1,5 @@
+pydantic
+pyyaml
+pytest
+# pandas  # optional — uncomment if needed for data exploration notebooks
+rank-bm25
