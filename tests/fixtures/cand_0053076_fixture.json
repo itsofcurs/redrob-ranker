@@ -1,0 +1,187 @@
+{
+  "candidate_id": "CAND_0053076",
+  "profile": {
+    "anonymized_name": "Myra Khanna",
+    "headline": "ML Engineer | 4.8 yrs in analytics & ML",
+    "summary": "Data scientist / ML engineer with 4.8 years of experience in applied machine learning. Worked across predictive modeling, NLP, analytics, and lightweight deployment workflows. I've spent the last couple of years building NLP-based classification and information extraction pipelines. I'm strongest at the modeling and analysis side; comfortable with Python, scikit-learn, pandas, and standard MLOps tooling, but I'm still building depth on the engineering and infra side of production ML. Looking for a role where I can step up to more end-to-end ownership of ML systems, not just modeling.",
+    "location": "Kochi, Kerala",
+    "country": "India",
+    "years_of_experience": 4.8,
+    "current_title": "ML Engineer",
+    "current_company": "Infosys",
+    "current_company_size": "10001+",
+    "current_industry": "IT Services"
+  },
+  "career_history": [
+    {
+      "company": "Infosys",
+      "title": "ML Engineer",
+      "start_date": "2021-09-20",
+      "end_date": null,
+      "duration_months": 57,
+      "is_current": true,
+      "industry": "IT Services",
+      "company_size": "10001+",
+      "description": "Worked on customer-facing predictive modeling for an e-commerce platform \u2014 churn prediction, conversion likelihood, lifetime value estimation. Used scikit-learn and XGBoost; main models were gradient-boosted trees with ~80 hand-engineered features. The work was split roughly 60/40 between modeling and data prep / SQL. The churn model is now used by the retention team, though my role was more on the modeling side than the productionization."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Manipal Institute of Technology",
+      "degree": "Ph.D",
+      "field_of_study": "Machine Learning",
+      "start_year": 2016,
+      "end_year": 2021,
+      "grade": "72%",
+      "tier": "tier_2"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Kubeflow",
+      "proficiency": "advanced",
+      "endorsements": 4,
+      "duration_months": 23
+    },
+    {
+      "name": "Forecasting",
+      "proficiency": "intermediate",
+      "endorsements": 3,
+      "duration_months": 29
+    },
+    {
+      "name": "Tally",
+      "proficiency": "intermediate",
+      "endorsements": 12,
+      "duration_months": 29
+    },
+    {
+      "name": "Deep Learning",
+      "proficiency": "advanced",
+      "endorsements": 27,
+      "duration_months": 57
+    },
+    {
+      "name": "BentoML",
+      "proficiency": "advanced",
+      "endorsements": 22,
+      "duration_months": 26
+    },
+    {
+      "name": "Go",
+      "proficiency": "beginner",
+      "endorsements": 6,
+      "duration_months": 12
+    },
+    {
+      "name": "Qdrant",
+      "proficiency": "advanced",
+      "endorsements": 42,
+      "duration_months": 22
+    },
+    {
+      "name": "LoRA",
+      "proficiency": "intermediate",
+      "endorsements": 12,
+      "duration_months": 26
+    },
+    {
+      "name": "Node.js",
+      "proficiency": "intermediate",
+      "endorsements": 4,
+      "duration_months": 22
+    },
+    {
+      "name": "YOLO",
+      "proficiency": "advanced",
+      "endorsements": 40,
+      "duration_months": 35
+    },
+    {
+      "name": "Reinforcement Learning",
+      "proficiency": "intermediate",
+      "endorsements": 12,
+      "duration_months": 31
+    },
+    {
+      "name": "Fine-tuning LLMs",
+      "proficiency": "advanced",
+      "endorsements": 51,
+      "duration_months": 38
+    },
+    {
+      "name": "CI/CD",
+      "proficiency": "beginner",
+      "endorsements": 12,
+      "duration_months": 8
+    },
+    {
+      "name": "Object Detection",
+      "proficiency": "advanced",
+      "endorsements": 55,
+      "duration_months": 59
+    },
+    {
+      "name": "Speech Recognition",
+      "proficiency": "intermediate",
+      "endorsements": 4,
+      "duration_months": 32
+    },
+    {
+      "name": "Weights & Biases",
+      "proficiency": "intermediate",
+      "endorsements": 2,
+      "duration_months": 31
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Deep Learning Specialization",
+      "issuer": "Coursera/DeepLearning.AI",
+      "year": 2019
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "proficiency": "professional"
+    },
+    {
+      "language": "Hindi",
+      "proficiency": "conversational"
+    }
+  ],
+  "redrob_signals": {
+    "profile_completeness_score": 54.9,
+    "signup_date": "2024-01-10",
+    "last_active_date": "2026-02-18",
+    "open_to_work_flag": true,
+    "profile_views_received_30d": 81,
+    "applications_submitted_30d": 9,
+    "recruiter_response_rate": 0.78,
+    "avg_response_time_hours": 14.0,
+    "skill_assessment_scores": {
+      "Kubeflow": 57.2,
+      "Deep Learning": 60.0,
+      "BentoML": 44.0,
+      "Qdrant": 50.8
+    },
+    "connection_count": 1067,
+    "endorsements_received": 61,
+    "notice_period_days": 45,
+    "expected_salary_range_inr_lpa": {
+      "min": 35.2,
+      "max": 37.6
+    },
+    "preferred_work_mode": "flexible",
+    "willing_to_relocate": false,
+    "github_activity_score": -1,
+    "search_appearance_30d": 465,
+    "saved_by_recruiters_30d": 4,
+    "interview_completion_rate": 0.88,
+    "offer_acceptance_rate": -1,
+    "verified_email": true,
+    "verified_phone": true,
+    "linkedin_connected": true
+  }
+}
