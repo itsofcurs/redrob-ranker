@@ -1,0 +1,22 @@
+patterns:
+  retrieval_terms:
+    purpose: "Detect core retrieval concepts"
+    source_vocab: data/vocab/retrieval_terms.txt
+  ranking_terms:
+    purpose: "Detect core ranking concepts"
+    source_vocab: data/vocab/ranking_terms.txt
+  relevant_title_terms:
+    purpose: "Extract relevant titles"
+    source_vocab: data/vocab/relevant_title_terms.txt
+
+ambiguous_terms_config:
+  window_size: 10
+  ambiguous_terms:
+    - "mrr"
+    - "ctr"
+    - "ann"
+    - "ltr"
+    - "dcn"
+  disambiguator_categories:
+    - "retrieval_terms"
+    - "ranking_terms"
