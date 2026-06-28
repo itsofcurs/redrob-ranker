@@ -1,9 +1,46 @@
+import os
 import math
 from collections import Counter
 import string
 from typing import Iterable
+from pathlib import Path
 from src.io.models import Candidate
 from src.filtering.stage0_filter import is_candidate_relevant_stage0
+
+DOWNWEIGHT_TERMS = {
+    "ai", "ml", "machine", "learning", "llm", "openai", "anthropic", "genai", "artificial", "intelligence"
+}
+
+def load_upweight_terms() -> set[str]:
+    terms = {
+        "ranking", "retrieval", "ndcg", "mrr", "elasticsearch", "vector",
+        "embedding", "recommendation", "relevance", "reranking"
+    }
+    # Path relative to this file: src/filtering/bm25_recall.py -> data/vocab/
+    vocab_dir = os.path.join(Path(__file__).parent.parent.parent, "data", "vocab")
+    for filename in ["retrieval_terms.txt", "ranking_terms.txt"]:
+        path = os.path.join(vocab_dir, filename)
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                for line in f:
+                    for token in tokenize(line.strip()):
+                        terms.add(token)
+    generic = {"system", "database", "through", "rate", "cross", "bi", "two", "tower", "prediction"}
+    return terms - generic
+
+def build_weighted_query(jd_text: str) -> list[str]:
+    raw_tokens = tokenize(jd_text)
+    upweight_terms = load_upweight_terms()
+    
+    weighted_query = []
+    for token in raw_tokens:
+        if token in DOWNWEIGHT_TERMS:
+            continue
+        weighted_query.append(token)
+        if token in upweight_terms:
+            weighted_query.append(token)
+            weighted_query.append(token) # 3x multiplier
+    return weighted_query
 
 class FastBM25:
     """
@@ -54,9 +91,9 @@ def get_stage0_survivors(candidate_stream: Iterable[Candidate], jd_text: str, bm
     """
     Union of keyword survivors and BM25 survivors.
     Reads candidate stream once, builds BM25 index over all candidates,
-    scores them against the JD, and returns the union of IDs that pass either.
+    scores them against the weighted JD query, and returns the union of IDs that pass either.
     """
-    query_tokens = tokenize(jd_text)
+    query_tokens = build_weighted_query(jd_text)
     
     candidate_ids = []
     corpus = []
