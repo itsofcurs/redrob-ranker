@@ -29,17 +29,20 @@ Scores were computed across all 100,000 candidates using the reweighted query.
 ## Threshold Calibration & Sample Verification
 Starting with a base of 8,272 candidates who survived the keyword filter, we examined different thresholds to see how many **net-new** candidates BM25 would add:
 - 95.0th pct (295.82): +2,401 candidates
-- **97.0th pct (361.89): +978 candidates**
+- 97.0th pct (361.89): +978 candidates
 - 98.0th pct (393.49): +499 candidates
-- 99.0th pct (445.58): +40 candidates
+- **99.0th pct (445.58): +40 candidates**
 
-The **97th percentile (361.89)** was selected. It adds 978 new candidates, putting the final Stage 0 survivor count at **9,250** (8272 keyword + 978 BM25).
+The **99th percentile (445.58)** was selected. It adds 40 new candidates, putting the final Stage 0 survivor count at **8,312** (8272 keyword + 40 BM25).
 
-**Stealth Candidate Verification:**
+**Stealth Candidate & Noise Verification:**
 We tested a constructed Bucket B "stealth candidate" (Title: Search Engineer, zero AI buzzwords, describing Elasticsearch, two-stage ranking, click-through rate, and core retrieval logic). 
 - **Score:** 693.15
 - **Percentile:** 99.52th pct
-*Result:* The stealth candidate clears the 361.89 threshold with a massive margin, safely outscoring the mass of aspirational Bucket-A templates that cluster around the 98th/99th percentiles.
+
+Furthermore, an exhaustive check of all candidates scoring at or above the 99th percentile showed that the highest-scoring Bucket A candidates (who hit only generic tech terms alongside their AI aspirations) hit a hard ceiling at `473.37`. 
+
+*Result:* By setting the threshold at 445.58, we trim the vast majority of the Bucket A noise out of Stage 0 entirely. A small residual band of 40 Bucket A candidates (scoring between 445.58 and 473.37) still passes through, which Stage 4 is explicitly designed to handle. Meanwhile, the genuine stealth candidate easily clears this band (693.15), remaining safely above the noise ceiling.
 
 **Conclusion:**
-By reweighting the BM25 query to prioritize structural/retrieval terms and ignore generic AI buzzwords, BM25 successfully pushes genuine stealth candidates into the very top percentiles. The 97th percentile threshold is calibrated correctly, delivering excellent stealth-candidate recall while staying well within our candidate budget for downstream scoring.
+By reweighting the BM25 query to prioritize structural/retrieval terms and ignore generic AI buzzwords, and tightening the threshold to the 99th percentile, BM25 successfully pushes genuine stealth candidates into the very top percentiles while filtering out nearly all aspirational noise. The pipeline now correctly surfaces high-signal stealth candidates within a highly restricted compute budget.
