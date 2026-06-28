@@ -69,8 +69,10 @@ def main():
     tenure_values.sort()
     
     print("\n--- SKILL DURATION ANOMALY STATS ---")
-    for k in sorted(skill_anomaly_counts.keys()):
-        print(f"Anomalies: {k} -> Count: {skill_anomaly_counts[k]}")
+    if skill_anomaly_counts:
+        max_anomalies = max(skill_anomaly_counts.keys())
+        for k in range(max_anomalies + 1):
+            print(f"Anomalies: {k} -> Count: {skill_anomaly_counts.get(k, 0)}")
         
     print("\n--- TENURE DEVIATION RATIO STATS ---")
     print(f"Median: {tenure_values[len(tenure_values)//2]:.4f}")

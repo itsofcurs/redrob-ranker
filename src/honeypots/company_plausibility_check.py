@@ -3,6 +3,8 @@ from pathlib import Path
 from datetime import date, timedelta
 from src.io.models import Candidate
 
+import functools
+
 def parse_candidates_stream(filepath: Path):
     with open(filepath, 'r', encoding='utf-8') as f:
         for line in f:
@@ -31,21 +33,35 @@ def precompute_company_priors(candidates_path: Path, out_path: Path):
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(priors, f, indent=2)
 
+@functools.lru_cache(maxsize=1)
+def load_and_preprocess_priors(priors_path: Path):
+    with open(priors_path, 'r', encoding='utf-8') as f:
+        raw_priors = json.load(f)
+        
+    cached_priors = {}
+    for c, data in raw_priors.items():
+        dates = sorted([date.fromisoformat(d) for d in data["dates"]])
+        inferred_lifespan_days = (dates[-1] - dates[0]).days if dates else 0
+        cached_priors[c] = {
+            "observation_count": data["observation_count"],
+            "inferred_lifespan_days": inferred_lifespan_days
+        }
+    return cached_priors
+
 def check_company_plausibility(candidate: Candidate, priors_path: Path) -> bool | None:
     """
-    TICKET-007: Company-Plausibility Honeypot Check.
-    Loads the prior. If the candidate's claimed start_date predates the earliest OTHER 
-    observation by >= 3 years (1095 days), return True (implausible).
-    If a company has <= 2 total observations across the pool, returns None (insufficient data).
-    If no anomalies are found and there's sufficient data, returns False.
+    TICKET-007: Company-Plausibility Honeypot Check (Corrected).
+    Compares the candidate's total claimed tenure at a company against the company's 
+    inferred lifespan across the candidate pool.
+    Requires at least 30 observations to trust the inferred lifespan.
+    Uses a 1-year (365 days) buffer.
     """
     if not priors_path.exists():
-        # Fallback if precompute not run
         return None
         
-    with open(priors_path, 'r', encoding='utf-8') as f:
-        priors = json.load(f)
-        
+    priors = load_and_preprocess_priors(priors_path)
+    evaluated_any = False
+    
     for ch in candidate.career_history:
         company = ch.company.strip().lower()
         if company not in priors:
@@ -53,25 +69,16 @@ def check_company_plausibility(candidate: Candidate, priors_path: Path) -> bool 
             
         prior = priors[company]
         
-        # Cold-start check
-        if prior["observation_count"] <= 2:
-            return None
-            
-        all_dates = sorted([date.fromisoformat(d) for d in prior["dates"]])
-        candidate_date = ch.start_date
-        
-        # Find earliest OTHER observation
-        other_dates = all_dates.copy()
-        if candidate_date in other_dates:
-            other_dates.remove(candidate_date)
-            
-        if not other_dates:
+        # Cold-start guard: minimum 30 observations
+        if prior["observation_count"] < 30:
             continue
             
-        earliest_other = other_dates[0]
+        evaluated_any = True
+        inferred_lifespan_days = prior["inferred_lifespan_days"]
+        claimed_tenure_days = ch.duration_months * 30.436875  # approx days in month
         
-        # Threshold: 3 years (approx 1095 days)
-        if (earliest_other - candidate_date).days >= 1095:
+        # Threshold: > inferred_lifespan + 365 days
+        if claimed_tenure_days > inferred_lifespan_days + 365:
             return True
             
-    return False
+    return False if evaluated_any else None
