@@ -1,0 +1,15 @@
+# Starter list for research terms
+published
+paper
+conference
+neurips
+icml
+cvpr
+acl
+emnlp
+novel architecture
+state of the art
+sota
+peer-reviewed
+first author
+journal

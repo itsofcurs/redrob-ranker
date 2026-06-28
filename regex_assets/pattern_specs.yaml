@@ -8,6 +8,27 @@ patterns:
   relevant_title_terms:
     purpose: "Extract relevant titles"
     source_vocab: data/vocab/relevant_title_terms.txt
+  hedge_language_terms:
+    purpose: "Detect aspiration/inexperience phrasing"
+    source_vocab: data/vocab/hedge_language_terms.txt
+  production_language:
+    purpose: "Detect production experience"
+    source_vocab: data/vocab/production_language.txt
+  evaluation_terms:
+    purpose: "Detect offline/online evaluation experience"
+    source_vocab: data/vocab/eval_terms.txt
+  research_terms:
+    purpose: "Detect R&D/publishing terms"
+    source_vocab: data/vocab/research_terms.txt
+  consulting_terms:
+    purpose: "Detect consulting/client-facing phrases"
+    source_vocab: data/vocab/consulting_terms.txt
+  buzzword_terms:
+    purpose: "Detect commonly stuffed AI buzzwords"
+    source_vocab: data/vocab/buzzword_terms.txt
+  wrong_domain_titles:
+    purpose: "Identify wrong-domain specialist titles"
+    source_vocab: data/vocab/wrong_domain_titles.txt
 
 ambiguous_terms_config:
   window_size: 10

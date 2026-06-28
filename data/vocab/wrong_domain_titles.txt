@@ -1,0 +1,10 @@
+# Starter list for wrong domain titles
+computer vision engineer
+speech recognition engineer
+robotics engineer
+autonomous systems engineer
+iot engineer
+hardware engineer
+mechanical engineer
+embedded software engineer
+electrical engineer

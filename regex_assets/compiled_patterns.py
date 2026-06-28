@@ -19,12 +19,25 @@ WINDOW_TOKENS = AMBIGUOUS_CONFIG.get("window_size", 10)
 DISAMBIGUATOR_CATEGORIES = set(AMBIGUOUS_CONFIG.get("disambiguator_categories", []))
 
 COMPILED_REGEXES = {}
+COMPILED_EXCLUSIONS = {}
 
-def load_vocab(filepath: Path) -> list[str]:
+def load_vocab(filepath: Path) -> tuple[list[str], list[str]]:
     if not filepath.exists():
-        return []
+        return [], []
+    terms = []
+    exclusions = []
+    current_list = terms
     with open(filepath, 'r', encoding='utf-8') as f:
-        return [line.strip().lower() for line in f if line.strip()]
+        for line in f:
+            line = line.strip()
+            # Ignore empty lines or comments unless it's the EXCLUSIONS header
+            if not line or (line.startswith('#') and 'EXCLUSIONS' not in line.upper()):
+                continue
+            if line.upper().startswith('# EXCLUSIONS'):
+                current_list = exclusions
+                continue
+            current_list.append(line.lower())
+    return terms, exclusions
 
 def build_regex_for_terms(terms: list[str]) -> re.Pattern:
     """
@@ -54,11 +67,14 @@ for cat_name, cat_spec in CATEGORIES.items():
     vocab_file = cat_spec.get("source_vocab")
     if vocab_file:
         full_vocab_path = ASSETS_DIR.parent / vocab_file
-        terms = load_vocab(full_vocab_path)
+        terms, exclusions = load_vocab(full_vocab_path)
         if terms:
             COMPILED_REGEXES[cat_name] = build_regex_for_terms(terms)
         else:
             COMPILED_REGEXES[cat_name] = re.compile(r"(?!x)x")
+            
+        if exclusions:
+            COMPILED_EXCLUSIONS[cat_name] = build_regex_for_terms(exclusions)
     else:
         # For non-vocabulary backed structural patterns (if added later)
         pass
@@ -84,7 +100,23 @@ def scan_text(text: str) -> dict[str, list[tuple[int, int]]]:
     disambiguator_starts = []
     
     for cat_name, pattern in COMPILED_REGEXES.items():
-        spans = [(m.start(), m.end()) for m in pattern.finditer(text)]
+        exc_pattern = COMPILED_EXCLUSIONS.get(cat_name)
+        exclusion_spans = []
+        if exc_pattern:
+            exclusion_spans = [(m.start(), m.end()) for m in exc_pattern.finditer(text)]
+            
+        spans = []
+        for m in pattern.finditer(text):
+            start, end = m.start(), m.end()
+            # Overlap check for exclusions
+            is_excluded = False
+            for ex_start, ex_end in exclusion_spans:
+                if not (end <= ex_start or start >= ex_end):
+                    is_excluded = True
+                    break
+            if not is_excluded:
+                spans.append((start, end))
+                
         raw_matches[cat_name] = spans
         
         if AMBIGUOUS_TERMS:

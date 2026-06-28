@@ -1,0 +1,16 @@
+# Starter list for production language terms
+deployed to production
+shipped
+maintained in production
+scaled
+latency
+throughput
+infrastructure
+cicd
+docker
+kubernetes
+sla
+uptime
+productionize
+productionized
+serving layer

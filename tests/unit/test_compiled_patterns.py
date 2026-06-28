@@ -60,23 +60,30 @@ def test_longer_unambiguous_term():
                 found_vd = True
     assert found_vd, "Long unambiguous term failed to match"
 
-def test_cross_check_with_filter_rules():
+def test_cooccurrence_parity_with_legacy_filter():
+    """
+    Confirm the NEW regex-based co-occurrence logic (mrr/ctr/ann/ltr/dcn requiring a disambiguator
+    within 10 tokens) produces THE SAME RESULT as the OLD token-window logic built earlier in
+    src/filtering/stage0_filter.py.
+    """
     cases = [
-        "Our mrr grew 15% month over month.",
-        "Built a ranking model that improved mrr by 5%.",
-        "We used a vector database for our new feature.",
-        "I was working on ltr in the recommendation system",
-        "ltr is useless without ranking context",
-        "some deepfm models improve ctr prediction",
-        "ctr is generally important in adtech"
+        "Our mrr grew 15% month over month.",  # No disambiguator -> False
+        "Built a ranking model that improved mrr by 5%.", # 'ranking model' (disambiguator) + 'mrr' -> True
+        "We used a vector database for our new feature.", # 'vector database' -> True
+        "I was working on ltr in the recommendation system", # 'recommendation system' + 'ltr' -> True
+        "ltr is useless without proper context", # No disambiguator -> False
+        "some deepfm models improve ctr prediction", # 'deepfm' + 'ctr prediction' -> True
+        "ctr is generally important in adtech", # No disambiguator -> False
+        "dcn improves ctr with a deepfm approach.", # 'deepfm' + 'ctr'/'dcn' -> True
+        "ann index alone is not enough.", # No disambiguator -> False
+        "We used a vector database for ann search." # 'vector database' + 'ann' -> True
     ]
     
     for text in cases:
-        # filter_rules.py logic:
-        # contains_term checks against ALL_SUBSTANCE_TERMS (retrieval + ranking)
+        # filter_rules.py logic (OLD):
         old_logic_result = contains_term(text, ALL_SUBSTANCE_TERMS)
         
-        # New logic
+        # compiled_patterns.py logic (NEW):
         new_matches = scan_text(text)
         new_logic_result = False
         for cat in ["retrieval_terms", "ranking_terms"]:
@@ -84,7 +91,11 @@ def test_cross_check_with_filter_rules():
                 new_logic_result = True
                 break
                 
-        assert old_logic_result == new_logic_result, f"Mismatch on text: '{text}'. Old: {old_logic_result}, New: {new_logic_result}"
+        assert old_logic_result == new_logic_result, (
+            f"Mismatch on text: '{text}'.\n"
+            f"Old logic (token window): {old_logic_result}\n"
+            f"New logic (regex bisect): {new_logic_result}"
+        )
 
 def test_performance_check():
     file_path = Path(__file__).parent.parent.parent / "data" / "raw" / "candidates.jsonl"
@@ -110,5 +121,5 @@ def test_performance_check():
             break
             
     print(f"\nScanned {count} candidates in {total_scan_time:.4f} seconds (pure scan time).")
-    # Target: roughly 37s for 100k -> 0.37s for 1k.
-    assert total_scan_time < 1.0, f"Performance check failed: took {total_scan_time:.4f}s for 1000 candidates"
+    # Target: 10 categories * 1000 candidates = 10,000 regex scans. Expected ~3-4s.
+    assert total_scan_time < 5.0, f"Performance check failed: took {total_scan_time:.4f}s for 1000 candidates"

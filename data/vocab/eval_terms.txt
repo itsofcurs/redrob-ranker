@@ -1,0 +1,13 @@
+# Starter list for evaluation terms
+ab testing
+offline evaluation
+online evaluation
+holdout set
+statistical significance
+precision
+recall
+f1 score
+human evaluation
+side-by-side
+ndcg
+mean reciprocal rank

@@ -1,0 +1,13 @@
+# Starter list for buzzword terms
+generative ai
+prompt engineering
+ai strategy
+chatgpt
+llm
+agi
+ai transformation
+thought leadership
+digital transformation
+industry 4.0
+blockchain
+web3
