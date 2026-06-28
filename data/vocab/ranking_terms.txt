@@ -1,0 +1,20 @@
+ranking model
+recommendation system
+learning to rank
+ltr
+ndcg
+mrr
+personalization
+collaborative filtering
+matrix factorization
+xgboost
+lightgbm
+gradient boosting
+click-through rate
+ctr prediction
+dcn
+deepfm
+two-tower
+pointwise
+pairwise
+listwise

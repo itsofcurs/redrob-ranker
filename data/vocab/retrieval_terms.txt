@@ -1,0 +1,22 @@
+embedding
+vector database
+retrieval
+semantic search
+vector search
+pinecone
+weaviate
+milvus
+qdrant
+faiss
+ann
+hnsw
+cross-encoder
+bi-encoder
+dense retrieval
+sparse retrieval
+bm25
+tf-idf
+elasticsearch
+opensearch
+solr
+lucene
