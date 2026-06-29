@@ -14,3 +14,14 @@ uptime
 productionize
 productionized
 serving layer
+training pipeline
+inference service
+inference
+batch inference
+online inference
+model serving
+feature pipeline
+model registry
+experiment tracking
+pytorch
+tensorflow
